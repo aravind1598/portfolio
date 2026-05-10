@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aravindhan G — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b3e;
+    --navy2: #162347;
+    --blue: #1e3a8a;
+    --accent: #3b82f6;
+    --gold: #f59e0b;
+    --light: #e8edf8;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --card: #f8faff;
+    --border: #cbd5e1;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --vault-bg: #0a0f1e;
+    --vault-accent: #00d4ff;
+    --vault-green: #00ff88;
+    --vault-purple: #a855f7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ============ PORTFOLIO ============ */
+  #portfolio { display: block; }
+  #vault-app { display: none; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 40%, var(--blue) 100%);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(59,130,246,0.2) 0%, transparent 60%);
+  }
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-photo-wrap {
+    flex-shrink: 0;
+  }
+  .hero-photo {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    background: linear-gradient(135deg, #1e3a8a, #0d1b3e);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    box-shadow: 0 0 40px rgba(245,158,11,0.3);
+    overflow: hidden;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .hero-name .secret-g {
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+    user-select: none;
+  }
+  .hero-name .secret-g:hover { text-shadow: 0 0 20px var(--gold); transform: scale(1.05); }
+  .hero-name .secret-g.pulse { animation: gpulse 0.3s ease; }
+  @keyframes gpulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3); color:#fff} }
+  .hero-subtitle {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 8px 0 20px;
+  }
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .hero-contact {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+  }
+  .hero-contact span { font-size: 16px; }
+  .g-counter {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    display: none;
+    z-index: 9999;
+    border: 1px solid var(--gold);
+  }
+
+  /* SECTIONS */
+  .portfolio-body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+  }
+  .sidebar { display: flex; flex-direction: column; gap: 32px; }
+  .main-content { display: flex; flex-direction: column; gap: 32px; }
+
+  .section-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .icon { font-size: 20px; }
+
+  /* Skills */
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    background: var(--navy);
+    color: var(--light);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .skill-tag.highlight {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* Languages */
+  .lang-list { display: flex; flex-direction: column; gap: 8px; }
+  .lang-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--text);
+  }
+  .lang-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Strengths */
+  .strength-list { display: flex; flex-direction: column; gap: 8px; }
+  .strength-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--text);
+  }
+  .strength-star { color: var(--gold); }
+
+  /* Objective */
+  .objective-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* Education */
+  .edu-item {
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-degree { font-weight: 600; color: var(--text); font-size: 15px; }
+  .edu-school { color: var(--accent); font-size: 13px; margin: 4px 0; font-style: italic; }
+  .edu-year { color: var(--muted); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+
+  /* Projects */
+  .project-item {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+  }
+  .project-item:hover { box-shadow: 0 4px 20px rgba(30,58,138,0.12); }
+  .project-item:last-child { margin-bottom: 0; }
+  .project-name { font-weight: 600; color: var(--navy); font-size: 15px; margin-bottom: 6px; }
+  .project-desc { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+  /* Achievements */
+  .ach-list { display: flex; flex-direction: column; gap: 10px; }
+  .ach-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; color: var(--text); line-height: 1.5;
+  }
+  .ach-bullet { color: var(--gold); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Footer */
+  .portfolio-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  /* ============ VAULT ============ */
+  #vault-app {
+    min-height: 100vh;
+    background: var(--vault-bg);
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+  }
+
+  /* PIN SCREEN */
+  .pin-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 30%, rgba(0,212,255,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 80%, rgba(168,85,247,0.06) 0%, transparent 60%),
+                var(--vault-bg);
+  }
+  .pin-logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 16px rgba(0,212,255,0.5));
+  }
+  .pin-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--vault-accent);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .pin-subtitle {
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    margin-bottom: 40px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .pin-dots {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .pin-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,212,255,0.4);
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .pin-dot.filled {
+    background: var(--vault-accent);
+    border-color: var(--vault-accent);
+    box-shadow: 0 0 12px var(--vault-accent);
+  }
+  .pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .pin-key {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,212,255,0.2);
+    background: rgba(0,212,255,0.05);
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pin-key:hover {
+    background: rgba(0,212,255,0.15);
+    border-color: var(--vault-accent);
+    box-shadow: 0 0 16px rgba(0,212,255,0.2);
+    transform: scale(1.05);
+  }
+  .pin-key:active { transform: scale(0.95); }
+  .pin-key.del { color: var(--danger); border-color: rgba(239,68,68,0.3); }
+  .pin-key.del:hover { background: rgba(239,68,68,0.1); border-color: var(--danger); }
+  .pin-key.zero { grid-column: 2; }
+  .pin-error {
+    color: var(--danger);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 12px;
+    min-height: 20px;
+    text-align: center;
+  }
+  .pin-hint {
+    color: rgba(255,255,255,0.25);
+    font-size: 11px;
+    margin-top: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* VAULT DASHBOARD */
+  .vault-dashboard { display: none; }
+  .vault-header {
+    background: rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(0,212,255,0.15);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .vault-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--vault-accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .vault-logo-text span { font-size: 22px; }
+  .vault-header-right { display: flex; align-items: center; gap: 12px; }
+  .vault-user { color: rgba(255,255,255,0.5); font-size: 13px; }
+  .vault-exit-btn {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #ef4444;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .vault-exit-btn:hover { background: rgba(239,68,68,0.3); }
+
+  /* VAULT TABS */
+  .vault-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 20px 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow-x: auto;
+  }
+  .vault-tab {
+    padding: 10px 20px;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(255,255,255,0.4);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .vault-tab:hover { color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); }
+  .vault-tab.active {
+    background: rgba(0,212,255,0.08);
+    border-color: rgba(0,212,255,0.2) rgba(0,212,255,0.2) transparent;
+    color: var(--vault-accent);
+  }
+
+  /* TAB CONTENT */
+  .vault-content { padding: 28px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* UPLOAD ZONE */
+  .upload-zone {
+    border: 2px dashed rgba(0,212,255,0.25);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 24px;
+    background: rgba(0,212,255,0.02);
+  }
+  .upload-zone:hover {
+    border-color: var(--vault-accent);
+    background: rgba(0,212,255,0.06);
+  }
+  .upload-zone .upload-icon { font-size: 48px; margin-bottom: 12px; }
+  .upload-zone .upload-text { color: rgba(255,255,255,0.5); font-size: 14px; }
+  .upload-zone .upload-hint { color: rgba(255,255,255,0.25); font-size: 12px; margin-top: 8px; }
+  .upload-zone input { display: none; }
+
+  /* FILE GRID */
+  .file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+  }
+  .file-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .file-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(0,212,255,0.3); }
+  .file-card .file-icon { font-size: 36px; margin-bottom: 8px; }
+  .file-card .file-name { font-size: 11px; color: rgba(255,255,255,0.6); word-break: break-all; line-height: 1.3; }
+  .file-card .file-size { font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+  .file-card .file-del {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(239,68,68,0.2);
+    color: #ef4444;
+    border: none;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center; justify-content: center;
+  }
+  .file-card:hover .file-del { display: flex; }
+
+  /* PHOTO GRID */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .photo-card {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    position: relative;
+    cursor: pointer;
+    background: rgba(255,255,255,0.05);
+  }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .photo-card:hover img { transform: scale(1.05); }
+  .photo-card .photo-del {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(0,0,0,0.7);
+    color: #ef4444;
+    border: none;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    align-items: center; justify-content: center;
+  }
+  .photo-card:hover .photo-del { display: flex; }
+
+  /* AUDIO/VIDEO LIST */
+  .media-list { display: flex; flex-direction: column; gap: 12px; }
+  .media-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .media-icon { font-size: 32px; flex-shrink: 0; }
+  .media-info { flex: 1; min-width: 0; }
+  .media-name { font-size: 14px; color: white; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .media-size { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+  .media-player { width: 100%; margin-top: 8px; }
+  audio, video { width: 100%; border-radius: 8px; background: rgba(0,0,0,0.5); }
+  .media-del {
+    background: rgba(239,68,68,0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .media-del:hover { background: rgba(239,68,68,0.3); }
+
+  /* NOTES */
+  .notes-area {
+    width: 100%;
+    min-height: 300px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 20px;
+    resize: vertical;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 12px;
+  }
+  .notes-area:focus { outline: none; border-color: rgba(0,212,255,0.3); }
+  .notes-save-btn {
+    background: rgba(0,212,255,0.15);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--vault-accent);
+    padding: 10px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .notes-save-btn:hover { background: rgba(0,212,255,0.25); }
+  .notes-saved { color: var(--vault-green); font-size: 13px; margin-left: 12px; font-family: 'JetBrains Mono', monospace; opacity: 0; transition: opacity 0.3s; }
+  .notes-saved.show { opacity: 1; }
+
+  /* SETTINGS */
+  .settings-grid { display: grid; gap: 20px; }
+  .setting-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .setting-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vault-accent);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .pin-change-form { display: flex; flex-direction: column; gap: 12px; max-width: 320px; }
+  .pin-input {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 4px;
+    width: 100%;
+  }
+  .pin-input:focus { outline: none; border-color: var(--vault-accent); }
+  .pin-input::placeholder { letter-spacing: 1px; color: rgba(255,255,255,0.25); font-family: 'DM Sans', sans-serif; }
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(168,85,247,0.2));
+    border: 1px solid rgba(0,212,255,0.35);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, rgba(0,212,255,0.3), rgba(168,85,247,0.3)); transform: translateY(-1px); }
+  .setting-msg { font-size: 13px; margin-top: 8px; min-height: 20px; font-family: 'JetBrains Mono', monospace; }
+  .setting-msg.ok { color: var(--vault-green); }
+  .setting-msg.err { color: var(--danger); }
+
+  /* PORTFOLIO TOGGLES */
+  .toggle-list { display: flex; flex-direction: column; gap: 12px; }
+  .toggle-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .toggle-label { font-size: 14px; color: rgba(255,255,255,0.7); }
+  .toggle {
+    position: relative;
+    width: 44px; height: 24px;
+    cursor: pointer;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 24px;
+    transition: 0.3s;
+  }
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+  .toggle input:checked + .toggle-slider { background: var(--vault-accent); }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+  /* STORAGE BAR */
+  .storage-bar-wrap { margin-top: 8px; }
+  .storage-bar-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+  .storage-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .storage-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--vault-accent), var(--vault-purple));
+    border-radius: 3px;
+    transition: width 0.4s;
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  }
+  .lightbox-close {
+    position: fixed; top: 20px; right: 24px;
+    font-size: 32px; color: white;
+    cursor: pointer; z-index: 10000;
+    background: rgba(0,0,0,0.5);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255,255,255,0.25);
+  }
+  .empty-state .es-icon { font-size: 56px; margin-bottom: 12px; opacity: 0.5; }
+  .empty-state p { font-size: 14px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: rgba(0,212,255,0.15);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--vault-accent);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    transition: transform 0.3s, opacity 0.3s;
+    opacity: 0;
+    z-index: 99999;
+    backdrop-filter: blur(8px);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .portfolio-body { grid-template-columns: 1fr; gap: 24px; }
+    .hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+    .hero-name { font-size: 40px; }
+    .hero-contacts { justify-content: center; }
+    .vault-tabs { padding: 12px 16px 0; }
+    .vault-content { padding: 16px; }
+    .photo-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTFOLIO ============ -->
+<div id="portfolio">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-photo-wrap">
+        <div class="hero-photo" id="heroPhoto">A</div>
+      </div>
+      <div>
+        <div class="hero-name">ARAVINDHAN <span class="secret-g" id="secretG" title="">G</span></div>
+        <div class="hero-subtitle">B.Tech Information Technology Student</div>
+        <div class="hero-contacts">
+          <div class="hero-contact"><span>📞</span> 9500201960</div>
+          <div class="hero-contact"><span>✉️</span> aravindhan2720@gmail.com</div>
+          <div class="hero-contact"><span>📍</span> Tamil Nadu, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-body">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="section-card" id="section-skills">
+        <div class="section-title"><span class="icon">⚙️</span> Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">HTML5</span>
+          <span class="skill-tag highlight">CSS3</span>
+          <span class="skill-tag highlight">JavaScript</span>
+          <span class="skill-tag">Web Development</span>
+          <span class="skill-tag">Responsive Design</span>
+          <span class="skill-tag">C Language</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Git & GitHub</span>
+          <span class="skill-tag">MS Office</span>
+          <span class="skill-tag">Communication</span>
+          <span class="skill-tag">Team Collaboration</span>
+        </div>
+      </div>
+
+      <div class="section-card" id="section-languages">
+        <div class="section-title"><span class="icon">🌐</span> Languages</div>
+        <div class="lang-list">
+          <div class="lang-item"><div class="lang-dot"></div> Tamil</div>
+          <div class="lang-item"><div class="lang-dot"></div> English</div>
+          <div class="lang-item"><div class="lang-dot"></div> Telugu</div>
+        </div>
+      </div>
+
+      <div class="section-card" id="section-strengths">
+        <div class="section-title"><span class="icon">⭐</span> Strengths</div>
+        <div class="strength-list">
+          <div class="strength-item"><span class="strength-star">★</span> Quick Learner</div>
+          <div class="strength-item"><span class="strength-star">★</span> Self-Motivated</div>
+          <div class="strength-item"><span class="strength-star">★</span> Creative Thinking</div>
+          <div class="strength-item"><span class="strength-star">★</span> Positive Attitude</div>
+          <div class="strength-item"><span class="strength-star">★</span> Adaptability</div>
+          <div class="strength-item"><span class="strength-star">★</span> Time Management</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <div class="section-card" id="section-objective">
+        <div class="section-title"><span class="icon">🎯</span> Career Objective</div>
+        <p class="objective-text">Motivated and enthusiastic B.Tech Information Technology student with a strong interest in web development and software technologies. Passionate about learning modern programming skills and building creative digital solutions. Looking for opportunities to enhance technical knowledge and gain real-world industry experience.</p>
+      </div>
+
+      <div class="section-card" id="section-education">
+        <div class="section-title"><span class="icon">🎓</span> Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">B.Tech – Information Technology</div>
+          <div class="edu-school">Bannari Amman Institute of Technology, Sathyamangalam, Tamil Nadu</div>
+          <div class="edu-year">1st Year Student (Joined in 2025) &nbsp;·&nbsp; 2025 – Present</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Higher Secondary Education</div>
+          <div class="edu-school">SRC MM Higher Secondary School, Tamil Nadu</div>
+          <div class="edu-year">2022 – 2024</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Secondary Education (SSLC)</div>
+          <div class="edu-school">SRC MM Higher Secondary School, Tamil Nadu</div>
+          <div class="edu-year">2021 – 2022</div>
+        </div>
+      </div>
+
+      <div class="section-card" id="section-projects">
+        <div class="section-title"><span class="icon">💼</span> Projects</div>
+        <div class="project-item">
+          <div class="project-name">🌐 Personal Portfolio Website</div>
+          <div class="project-desc">Designed and developed a responsive personal portfolio website using HTML, CSS and basic JavaScript to showcase my profile, skills and projects.</div>
+        </div>
+        <div class="project-item">
+          <div class="project-name">🏫 College Mini Web Project</div>
+          <div class="project-desc">Created a simple student information webpage with user-friendly layout using HTML and CSS.</div>
+        </div>
+        <div class="project-item">
+          <div class="project-name">📱 Responsive Landing Page</div>
+          <div class="project-desc">Designed a responsive landing page for a fictional product using HTML, CSS and media queries.</div>
+        </div>
+      </div>
+
+      <div class="section-card" id="section-achievements">
+        <div class="section-title"><span class="icon">🏆</span> Achievements & Certifications</div>
+        <div class="ach-list">
+          <div class="ach-item"><span class="ach-bullet">🥇</span> Completed HTML, CSS, JavaScript course on online learning platform.</div>
+          <div class="ach-item"><span class="ach-bullet">🥇</span> Participated in college technical events and coding challenges.</div>
+          <div class="ach-item"><span class="ach-bullet">🥇</span> Active participant in webinars and workshops related to IT.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-footer">
+    <p>© 2025 Aravindhan G — Tamil Nadu, India</p>
+  </div>
+</div>
+
+<!-- G click counter hint -->
+<div class="g-counter" id="gCounter">🔐 <span id="gCount">0</span>/5</div>
+
+<!-- ============ VAULT APP ============ -->
+<div id="vault-app">
+  <!-- PIN SCREEN -->
+  <div class="pin-screen" id="pinScreen">
+    <div class="pin-logo">🔐</div>
+    <div class="pin-title">Private Vault</div>
+    <div class="pin-subtitle">// Aravindhan G · Secure Storage</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot" id="d0"></div>
+      <div class="pin-dot" id="d1"></div>
+      <div class="pin-dot" id="d2"></div>
+      <div class="pin-dot" id="d3"></div>
+    </div>
+    <div class="pin-keypad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key del" onclick="pinDel()">⌫</button>
+      <button class="pin-key zero" onclick="pinPress('0')">0</button>
+      <button class="pin-key" onclick="pinClear()" style="font-size:14px;color:rgba(255,255,255,0.4);">CLR</button>
+    </div>
+    <div class="pin-error" id="pinError"></div>
+    <div class="pin-hint">Default PIN: 2720</div>
+  </div>
+
+  <!-- VAULT DASHBOARD -->
+  <div class="vault-dashboard" id="vaultDashboard">
+    <div class="vault-header">
+      <div class="vault-logo-text"><span>🔐</span> Aravindhan's Vault</div>
+      <div class="vault-header-right">
+        <div class="vault-user">🔒 Private</div>
+        <button class="vault-exit-btn" onclick="exitVault()">🚪 Lock & Exit</button>
+      </div>
+    </div>
+
+    <div class="vault-tabs" id="vaultTabs">
+      <button class="vault-tab active" onclick="switchTab('docs')" id="tab-docs">📄 Documents</button>
+      <button class="vault-tab" onclick="switchTab('photos')" id="tab-photos">🖼️ Photos</button>
+      <button class="vault-tab" onclick="switchTab('audio')" id="tab-audio">🎵 Audio</button>
+      <button class="vault-tab" onclick="switchTab('video')" id="tab-video">🎬 Video</button>
+      <button class="vault-tab" onclick="switchTab('notes')" id="tab-notes">📝 Notes</button>
+      <button class="vault-tab" onclick="switchTab('settings')" id="tab-settings">⚙️ Settings</button>
+    </div>
+
+    <div class="vault-content">
+
+      <!-- DOCS -->
+      <div class="tab-panel active" id="panel-docs">
+        <div class="upload-zone" onclick="document.getElementById('docInput').click()">
+          <div class="upload-icon">📁</div>
+          <div class="upload-text">Click to upload documents</div>
+          <div class="upload-hint">PDF, DOCX, TXT, XLSX — any file type</div>
+          <input type="file" id="docInput" multiple onchange="uploadFiles(this,'docs')" accept="*/*">
+        </div>
+        <div class="file-grid" id="docsGrid"></div>
+      </div>
+
+      <!-- PHOTOS -->
+      <div class="tab-panel" id="panel-photos">
+        <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Click to add photos</div>
+          <div class="upload-hint">JPG, PNG, GIF, WEBP</div>
+          <input type="file" id="photoInput" multiple accept="image/*" onchange="uploadFiles(this,'photos')">
+        </div>
+        <div class="photo-grid" id="photosGrid"></div>
+      </div>
+
+      <!-- AUDIO -->
+      <div class="tab-panel" id="panel-audio">
+        <div class="upload-zone" onclick="document.getElementById('audioInput').click()">
+          <div class="upload-icon">🎵</div>
+          <div class="upload-text">Click to add audio files</div>
+          <div class="upload-hint">MP3, WAV, OGG, M4A</div>
+          <input type="file" id="audioInput" multiple accept="audio/*" onchange="uploadFiles(this,'audio')">
+        </div>
+        <div class="media-list" id="audioList"></div>
+      </div>
+
+      <!-- VIDEO -->
+      <div class="tab-panel" id="panel-video">
+        <div class="upload-zone" onclick="document.getElementById('videoInput').click()">
+          <div class="upload-icon">🎬</div>
+          <div class="upload-text">Click to add videos</div>
+          <div class="upload-hint">MP4, WEBM, MOV</div>
+          <input type="file" id="videoInput" multiple accept="video/*" onchange="uploadFiles(this,'video')">
+        </div>
+        <div class="media-list" id="videoList"></div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="tab-panel" id="panel-notes">
+        <h3 style="color:rgba(255,255,255,0.5);font-size:13px;font-weight:500;margin-bottom:12px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;">Private Notes</h3>
+        <textarea class="notes-area" id="notesArea" placeholder="Type your private notes here... (auto-saved)"></textarea>
+        <div style="display:flex;align-items:center;">
+          <button class="notes-save-btn" onclick="saveNotes()">💾 Save Notes</button>
+          <span class="notes-saved" id="notesSaved">✓ Saved!</span>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="tab-panel" id="panel-settings">
+        <div class="settings-grid">
+
+          <!-- Change PIN -->
+          <div class="setting-card">
+            <div class="setting-card-title">🔑 Change PIN</div>
+            <div class="pin-change-form">
+              <input type="password" class="pin-input" id="oldPin" placeholder="Current PIN" maxlength="4" inputmode="numeric">
+              <input type="password" class="pin-input" id="newPin" placeholder="New PIN (4 digits)" maxlength="4" inputmode="numeric">
+              <input type="password" class="pin-input" id="confirmPin" placeholder="Confirm New PIN" maxlength="4" inputmode="numeric">
+              <button class="btn-primary" onclick="changePin()">Update PIN</button>
+              <div class="setting-msg" id="pinChangeMsg"></div>
+            </div>
+          </div>
+
+          <!-- Portfolio Sections Toggle -->
+          <div class="setting-card">
+            <div class="setting-card-title">🎛️ Portfolio Sections</div>
+            <div class="toggle-list" id="toggleList"></div>
+          </div>
+
+          <!-- Storage Info -->
+          <div class="setting-card">
+            <div class="setting-card-title">💾 Storage Info</div>
+            <div class="storage-bar-wrap">
+              <div class="storage-bar-label" id="storageLabel">Calculating...</div>
+              <div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div>
+            </div>
+            <br>
+            <button class="btn-primary" onclick="if(confirm('Delete ALL vault data?')) clearVault()" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:#ef4444;">🗑️ Clear All Vault Data</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img src="" id="lightboxImg" alt="">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CONFIG & STORAGE KEYS
+// ============================================================
+const KEY_PIN     = 'vault_pin';
+const KEY_DOCS    = 'vault_docs';
+const KEY_PHOTOS  = 'vault_photos';
+const KEY_AUDIO   = 'vault_audio';
+const KEY_VIDEO   = 'vault_video';
+const KEY_NOTES   = 'vault_notes';
+const KEY_TOGGLES = 'vault_toggles';
+
+const DEFAULT_PIN = '2720';
+
+function getPin() { return localStorage.getItem(KEY_PIN) || DEFAULT_PIN; }
+function getData(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
+function setData(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) { showToast('⚠️ Storage full! Delete some files.'); } }
+
+// ============================================================
+// SECRET G CLICK HANDLER
+// ============================================================
+let gClicks = 0;
+let gTimer;
+const secretG = document.getElementById('secretG');
+const gCounter = document.getElementById('gCounter');
+const gCount = document.getElementById('gCount');
+
+secretG.addEventListener('click', () => {
+  gClicks++;
+  gCounter.style.display = 'block';
+  gCount.textContent = gClicks;
+  secretG.classList.add('pulse');
+  setTimeout(() => secretG.classList.remove('pulse'), 300);
+
+  clearTimeout(gTimer);
+  if (gClicks >= 5) {
+    gClicks = 0;
+    gCounter.style.display = 'none';
+    openVault();
+    return;
+  }
+  gTimer = setTimeout(() => {
+    gClicks = 0;
+    gCounter.style.display = 'none';
+  }, 3000);
+});
+
+function openVault() {
+  document.getElementById('portfolio').style.display = 'none';
+  document.getElementById('vault-app').style.display = 'block';
+  document.getElementById('pinScreen').style.display = 'flex';
+  document.getElementById('vaultDashboard').style.display = 'none';
+  pinCurrent = '';
+  updateDots();
+}
+
+function exitVault() {
+  document.getElementById('vault-app').style.display = 'none';
+  document.getElementById('portfolio').style.display = 'block';
+  pinCurrent = '';
+  updateDots();
+}
+
+// ============================================================
+// PIN LOGIC
+// ============================================================
+let pinCurrent = '';
+
+function pinPress(n) {
+  if (pinCurrent.length >= 4) return;
+  pinCurrent += n;
+  updateDots();
+  document.getElementById('pinError').textContent = '';
+  if (pinCurrent.length === 4) {
+    setTimeout(checkPin, 200);
+  }
+}
+
+function pinDel() {
+  pinCurrent = pinCurrent.slice(0,-1);
+  updateDots();
+}
+
+function pinClear() {
+  pinCurrent = '';
+  updateDots();
+  document.getElementById('pinError').textContent = '';
+}
+
+function updateDots() {
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('d'+i).classList.toggle('filled', i < pinCurrent.length);
+  }
+}
+
+function checkPin() {
+  if (pinCurrent === getPin()) {
+    document.getElementById('pinScreen').style.display = 'none';
+    document.getElementById('vaultDashboard').style.display = 'block';
+    pinCurrent = '';
+    updateDots();
+    loadAllVaultData();
+  } else {
+    document.getElementById('pinError').textContent = '✗ Wrong PIN. Try again.';
+    // Shake animation
+    const dots = document.getElementById('pinDots');
+    dots.style.animation = 'none';
+    dots.offsetHeight;
+    dots.style.animation = 'shake 0.4s ease';
+    pinCurrent = '';
+    updateDots();
+  }
+}
+
+// Shake keyframe injected
+const styleShake = document.createElement('style');
+styleShake.textContent = '@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}';
+document.head.appendChild(styleShake);
+
+// ============================================================
+// VAULT TABS
+// ============================================================
+function switchTab(name) {
+  document.querySelectorAll('.vault-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  if (name === 'settings') { updateStorageInfo(); buildToggleList(); }
+}
+
+// ============================================================
+// FILE UPLOAD (base64 to localStorage)
+// ============================================================
+function uploadFiles(input, type) {
+  const files = Array.from(input.files);
+  const existing = getData('vault_'+type);
+  let loaded = 0;
+
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const entry = {
+        id: Date.now() + Math.random().toString(36).slice(2),
+        name: file.name,
+        size: file.size,
+        mime: file.type,
+        data: e.target.result,
+        date: new Date().toLocaleDateString()
+      };
+      existing.push(entry);
+      loaded++;
+      if (loaded === files.length) {
+        setData('vault_'+type, existing);
+        renderFiles(type, existing);
+        showToast(`✓ ${files.length} file(s) added`);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  input.value = '';
+}
+
+function loadAllVaultData() {
+  renderFiles('docs', getData(KEY_DOCS));
+  renderFiles('photos', getData(KEY_PHOTOS));
+  renderFiles('audio', getData(KEY_AUDIO));
+  renderFiles('video', getData(KEY_VIDEO));
+  const notes = localStorage.getItem(KEY_NOTES) || '';
+  document.getElementById('notesArea').value = notes;
+
+  // Auto-save notes on type
+  document.getElementById('notesArea').addEventListener('input', () => {
+    clearTimeout(window.notesTimer);
+    window.notesTimer = setTimeout(saveNotes, 1500);
+  });
+}
+
+function renderFiles(type, data) {
+  if (type === 'docs') renderDocs(data);
+  else if (type === 'photos') renderPhotos(data);
+  else if (type === 'audio') renderMedia(data, 'audio');
+  else if (type === 'video') renderMedia(data, 'video');
+}
+
+function renderDocs(data) {
+  const grid = document.getElementById('docsGrid');
+  if (!data.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="es-icon">📂</div><p>No documents yet</p></div>';
+    return;
+  }
+  grid.innerHTML = data.map(f => `
+    <div class="file-card" onclick="downloadFile('${f.id}','docs')">
+      <div class="file-icon">${getDocIcon(f.mime)}</div>
+      <div class="file-name">${escHtml(f.name)}</div>
+      <div class="file-size">${formatSize(f.size)}</div>
+      <button class="file-del" onclick="event.stopPropagation();deleteFile('${f.id}','docs')">✕</button>
+    </div>
+  `).join('');
+}
+
+function renderPhotos(data) {
+  const grid = document.getElementById('photosGrid');
+  if (!data.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="es-icon">🖼️</div><p>No photos yet</p></div>';
+    return;
+  }
+  grid.innerHTML = data.map(f => `
+    <div class="photo-card" onclick="openLightbox('${f.id}')">
+      <img src="${f.data}" alt="${escHtml(f.name)}" loading="lazy">
+      <button class="photo-del" onclick="event.stopPropagation();deleteFile('${f.id}','photos')">✕</button>
+    </div>
+  `).join('');
+}
+
+function renderMedia(data, type) {
+  const listId = type === 'audio' ? 'audioList' : 'videoList';
+  const list = document.getElementById(listId);
+  const icon = type === 'audio' ? '🎵' : '🎬';
+  if (!data.length) {
+    list.innerHTML = `<div class="empty-state"><div class="es-icon">${icon}</div><p>No ${type} files yet</p></div>`;
+    return;
+  }
+  list.innerHTML = data.map(f => `
+    <div class="media-item">
+      <div class="media-icon">${icon}</div>
+      <div class="media-info" style="width:100%">
+        <div class="media-name">${escHtml(f.name)}</div>
+        <div class="media-size">${formatSize(f.size)} · ${f.date}</div>
+        <div class="media-player">
+          ${type === 'audio'
+            ? `<audio controls class="media-player"><source src="${f.data}" type="${f.mime}"></audio>`
+            : `<video controls class="media-player" style="max-height:200px;border-radius:8px"><source src="${f.data}" type="${f.mime}"></video>`
+          }
+        </div>
+      </div>
+      <button class="media-del" onclick="deleteFile('${f.id}','${type}')">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function downloadFile(id, type) {
+  const data = getData('vault_'+type);
+  const f = data.find(x => x.id === id);
+  if (!f) return;
+  const a = document.createElement('a');
+  a.href = f.data;
+  a.download = f.name;
+  a.click();
+}
+
+function deleteFile(id, type) {
+  if (!confirm('Delete this file?')) return;
+  const key = 'vault_'+type;
+  const data = getData(key).filter(x => x.id !== id);
+  setData(key, data);
+  renderFiles(type, data);
+  showToast('🗑️ Deleted');
+}
+
+// ============================================================
+// LIGHTBOX
+// ============================================================
+function openLightbox(id) {
+  const data = getData(KEY_PHOTOS);
+  const f = data.find(x => x.id === id);
+  if (!f) return;
+  document.getElementById('lightboxImg').src = f.data;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// ============================================================
+// NOTES
+// ============================================================
+function saveNotes() {
+  const text = document.getElementById('notesArea').value;
+  localStorage.setItem(KEY_NOTES, text);
+  const el = document.getElementById('notesSaved');
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+// ============================================================
+// SETTINGS – CHANGE PIN
+// ============================================================
+function changePin() {
+  const old = document.getElementById('oldPin').value;
+  const nw  = document.getElementById('newPin').value;
+  const cf  = document.getElementById('confirmPin').value;
+  const msg = document.getElementById('pinChangeMsg');
+
+  if (old !== getPin()) { msg.textContent = '✗ Current PIN is wrong'; msg.className='setting-msg err'; return; }
+  if (!/^\d{4}$/.test(nw)) { msg.textContent = '✗ PIN must be exactly 4 digits'; msg.className='setting-msg err'; return; }
+  if (nw !== cf) { msg.textContent = '✗ PINs do not match'; msg.className='setting-msg err'; return; }
+
+  localStorage.setItem(KEY_PIN, nw);
+  msg.textContent = '✓ PIN changed successfully!';
+  msg.className = 'setting-msg ok';
+  document.getElementById('oldPin').value = '';
+  document.getElementById('newPin').value = '';
+  document.getElementById('confirmPin').value = '';
+}
+
+// ============================================================
+// SETTINGS – PORTFOLIO TOGGLES
+// ============================================================
+const SECTIONS = [
+  { id: 'section-skills',      label: 'Skills' },
+  { id: 'section-languages',   label: 'Languages' },
+  { id: 'section-strengths',   label: 'Strengths' },
+  { id: 'section-objective',   label: 'Career Objective' },
+  { id: 'section-education',   label: 'Education' },
+  { id: 'section-projects',    label: 'Projects' },
+  { id: 'section-achievements',label: 'Achievements' },
+];
+
+function getToggles() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY_TOGGLES) || 'null') || Object.fromEntries(SECTIONS.map(s=>[s.id,true]));
+  } catch { return Object.fromEntries(SECTIONS.map(s=>[s.id,true])); }
+}
+
+function buildToggleList() {
+  const toggles = getToggles();
+  const list = document.getElementById('toggleList');
+  list.innerHTML = SECTIONS.map(s => `
+    <div class="toggle-item">
+      <span class="toggle-label">${s.label}</span>
+      <label class="toggle">
+        <input type="checkbox" ${toggles[s.id]!==false?'checked':''} onchange="toggleSection('${s.id}',this.checked)">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  `).join('');
+}
+
+function toggleSection(id, visible) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = visible ? '' : 'none';
+  const t = getToggles();
+  t[id] = visible;
+  localStorage.setItem(KEY_TOGGLES, JSON.stringify(t));
+  showToast(visible ? '👁️ Section shown' : '🙈 Section hidden');
+}
+
+// Apply saved toggles on load
+function applySavedToggles() {
+  const t = getToggles();
+  SECTIONS.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (el && t[s.id] === false) el.style.display = 'none';
+  });
+}
+applySavedToggles();
+
+// ============================================================
+// STORAGE INFO
+// ============================================================
+function updateStorageInfo() {
+  let total = 0;
+  for (let k in localStorage) {
+    if (k.startsWith('vault_')) {
+      try { total += (localStorage.getItem(k)||'').length; } catch {}
+    }
+  }
+  const mb = (total * 2 / 1024 / 1024).toFixed(2);
+  const pct = Math.min(100, (total * 2 / 1024 / 1024 / 5 * 100)).toFixed(1);
+  document.getElementById('storageLabel').textContent = `Used: ${mb} MB of ~5 MB (${pct}%)`;
+  document.getElementById('storageFill').style.width = pct + '%';
+}
+
+function clearVault() {
+  [KEY_DOCS, KEY_PHOTOS, KEY_AUDIO, KEY_VIDEO, KEY_NOTES].forEach(k => localStorage.removeItem(k));
+  loadAllVaultData();
+  showToast('🗑️ All vault data cleared');
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1048576).toFixed(1) + ' MB';
+}
+
+function getDocIcon(mime) {
+  if (!mime) return '📄';
+  if (mime.includes('pdf')) return '📕';
+  if (mime.includes('word') || mime.includes('docx')) return '📘';
+  if (mime.includes('sheet') || mime.includes('xlsx') || mime.includes('csv')) return '📗';
+  if (mime.includes('text')) return '📃';
+  if (mime.includes('zip') || mime.includes('rar')) return '🗜️';
+  return '📄';
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
